@@ -1,0 +1,17 @@
+services:
+  fishbowl:
+    build: .
+    env_file: backend/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - fishbowl-data:/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  fishbowl-data:
