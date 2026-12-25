@@ -1,0 +1,406 @@
+{
+  "_comment": "Hidden world rules. The creature never sees this file: it must try combinations and the world answers yes or no. Add entries to grow the tech tree. 'tools' are tags that must be in inventory but are not consumed. 'near' means a structure must be within 2 tiles.",
+  "items": {
+    "stick": {
+      "tags": [
+        "fuel",
+        "light"
+      ],
+      "desc": "a thin dry stick"
+    },
+    "stone": {
+      "tags": [
+        "hard"
+      ],
+      "desc": "a fist-sized stone"
+    },
+    "flint": {
+      "tags": [
+        "hard",
+        "spark"
+      ],
+      "desc": "a glassy dark stone that sparks when struck"
+    },
+    "fiber": {
+      "tags": [
+        "soft"
+      ],
+      "desc": "tough plant fibers"
+    },
+    "berries": {
+      "tags": [
+        "food"
+      ],
+      "food": 16,
+      "water": 4,
+      "desc": "red berries"
+    },
+    "mushroom": {
+      "tags": [
+        "food"
+      ],
+      "food": 10,
+      "poison_chance": 0.35,
+      "desc": "a pale mushroom"
+    },
+    "roasted_mushroom": {
+      "tags": [
+        "food"
+      ],
+      "food": 18,
+      "desc": "a mushroom, roasted until safe"
+    },
+    "fish": {
+      "tags": [
+        "food",
+        "raw"
+      ],
+      "food": 14,
+      "poison_chance": 0.15,
+      "desc": "a slippery raw fish"
+    },
+    "cooked_fish": {
+      "tags": [
+        "food"
+      ],
+      "food": 42,
+      "desc": "a fish cooked over fire"
+    },
+    "clay": {
+      "tags": [
+        "soft",
+        "surface"
+      ],
+      "desc": "wet river clay"
+    },
+    "log": {
+      "tags": [
+        "fuel",
+        "heavy"
+      ],
+      "desc": "a heavy log"
+    },
+    "cord": {
+      "tags": [
+        "binding"
+      ],
+      "desc": "twisted fiber cord"
+    },
+    "sharp_stone": {
+      "tags": [
+        "sharp"
+      ],
+      "desc": "a stone chipped to an edge"
+    },
+    "stone_axe": {
+      "tags": [
+        "sharp",
+        "chop"
+      ],
+      "desc": "a sharp stone bound to a stick"
+    },
+    "spear": {
+      "tags": [
+        "sharp",
+        "spear"
+      ],
+      "desc": "a stick with a sharp point"
+    },
+    "torch": {
+      "tags": [
+        "light",
+        "fire"
+      ],
+      "desc": "a burning stick wrapped in fiber"
+    },
+    "clay_pot": {
+      "tags": [],
+      "desc": "a soft, unfired clay pot"
+    },
+    "fired_pot": {
+      "tags": [
+        "container"
+      ],
+      "desc": "a hard fired pot that can hold water"
+    },
+    "water_pot": {
+      "tags": [
+        "container",
+        "drink"
+      ],
+      "water": 45,
+      "desc": "a pot full of water"
+    },
+    "plank": {
+      "tags": [
+        "fuel",
+        "flat",
+        "surface"
+      ],
+      "desc": "a flat board"
+    },
+    "wheel": {
+      "tags": [
+        "round"
+      ],
+      "desc": "a round thing that rolls"
+    },
+    "cart": {
+      "tags": [
+        "carry"
+      ],
+      "desc": "a thing that rolls and carries"
+    },
+    "charcoal": {
+      "tags": [
+        "draw",
+        "fuel"
+      ],
+      "desc": "black burnt wood that leaves marks"
+    },
+    "ring": {
+      "tags": [
+        "shiny",
+        "gift"
+      ],
+      "desc": "a small shining circle that fell from the sky"
+    },
+    "iron_knife": {
+      "tags": [
+        "sharp",
+        "chop",
+        "gift"
+      ],
+      "desc": "a strange gray blade, colder and harder than any stone"
+    },
+    "book": {
+      "tags": [
+        "gift"
+      ],
+      "desc": "a bundle of marked leaves from beyond the glass"
+    },
+    "star_metal": {
+      "tags": [
+        "hard",
+        "strange"
+      ],
+      "desc": "a heavy dark sliver from the stone that fell"
+    },
+    "star_blade": {
+      "tags": [
+        "sharp",
+        "chop"
+      ],
+      "desc": "a dark sliver bound to a stick, sharper than any stone"
+    }
+  },
+  "recipes": [
+    {
+      "id": "cord",
+      "inputs": {
+        "fiber": 2
+      },
+      "output": {
+        "cord": 1
+      }
+    },
+    {
+      "id": "sharp_stone",
+      "inputs": {
+        "stone": 2
+      },
+      "output": {
+        "sharp_stone": 1
+      }
+    },
+    {
+      "id": "sharp_flint",
+      "inputs": {
+        "flint": 1,
+        "stone": 1
+      },
+      "output": {
+        "sharp_stone": 1
+      }
+    },
+    {
+      "id": "stone_axe",
+      "inputs": {
+        "stick": 1,
+        "cord": 1,
+        "sharp_stone": 1
+      },
+      "output": {
+        "stone_axe": 1
+      }
+    },
+    {
+      "id": "spear",
+      "inputs": {
+        "stick": 1,
+        "flint": 1
+      },
+      "output": {
+        "spear": 1
+      }
+    },
+    {
+      "id": "whittled_spear",
+      "inputs": {
+        "stick": 1
+      },
+      "tools": [
+        "sharp"
+      ],
+      "output": {
+        "spear": 1
+      }
+    },
+    {
+      "id": "torch",
+      "inputs": {
+        "stick": 1,
+        "fiber": 1
+      },
+      "near": "campfire",
+      "output": {
+        "torch": 1
+      }
+    },
+    {
+      "id": "clay_pot",
+      "inputs": {
+        "clay": 2
+      },
+      "output": {
+        "clay_pot": 1
+      }
+    },
+    {
+      "id": "fired_pot",
+      "inputs": {
+        "clay_pot": 1
+      },
+      "near": "campfire",
+      "output": {
+        "fired_pot": 1
+      }
+    },
+    {
+      "id": "cooked_fish",
+      "inputs": {
+        "fish": 1
+      },
+      "near": "campfire",
+      "output": {
+        "cooked_fish": 1
+      }
+    },
+    {
+      "id": "roasted_mushroom",
+      "inputs": {
+        "mushroom": 1
+      },
+      "near": "campfire",
+      "output": {
+        "roasted_mushroom": 1
+      }
+    },
+    {
+      "id": "charcoal",
+      "inputs": {
+        "log": 1
+      },
+      "near": "campfire",
+      "output": {
+        "charcoal": 2
+      }
+    },
+    {
+      "id": "plank",
+      "inputs": {
+        "log": 1
+      },
+      "tools": [
+        "chop"
+      ],
+      "output": {
+        "plank": 2
+      }
+    },
+    {
+      "id": "wheel",
+      "inputs": {
+        "plank": 2,
+        "stick": 1
+      },
+      "tools": [
+        "sharp"
+      ],
+      "output": {
+        "wheel": 1
+      }
+    },
+    {
+      "id": "cart",
+      "inputs": {
+        "wheel": 2,
+        "plank": 2,
+        "cord": 1
+      },
+      "output": {
+        "cart": 1
+      }
+    },
+    {
+      "id": "star_blade",
+      "inputs": {
+        "star_metal": 1,
+        "stick": 1,
+        "cord": 1
+      },
+      "output": {
+        "star_blade": 1
+      }
+    }
+  ],
+  "structures": {
+    "campfire": {
+      "cost": {
+        "stick": 3,
+        "flint": 1
+      },
+      "desc": "fire. warmth, light, cooking. needs fuel",
+      "fuel": 240
+    },
+    "shelter": {
+      "cost": {
+        "log": 4,
+        "fiber": 3
+      },
+      "desc": "a roof. warm and safe while sleeping"
+    },
+    "log_home": {
+      "cost": {
+        "log": 8,
+        "cord": 2,
+        "stone": 2
+      },
+      "desc": "a house of stacked logs. warm, safe, calming"
+    },
+    "totem": {
+      "cost": {
+        "log": 2,
+        "stone": 3
+      },
+      "desc": "a carved pole. something about it calms the fear"
+    },
+    "storage": {
+      "cost": {
+        "stick": 4,
+        "cord": 1
+      },
+      "desc": "a rack to keep things"
+    }
+  }
+}

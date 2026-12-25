@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Clearing — a small mind, alone in a world</title>
+  <meta name="description" content="Watch a small AI creature live, wander, get bored, find things and write about them.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1 id="site">THE CLEARING</h1>
+    <span id="status" class="status connecting">○ CONNECTING</span>
+    <span id="clock">DAY ? · --:--</span>
+    <span id="gen">GEN ?</span>
+    <span id="viewers">◉ 0 WATCHING</span>
+    <span id="paused" class="warn" hidden>PAUSED</span>
+    <span id="respawn" class="warn" hidden>A NEW ONE STIRS…</span>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <canvas id="world" aria-label="The creature's world"></canvas>
+      <div id="overlay" class="overlay"></div>
+      <div class="controls">
+        <button id="fog" class="btn small" title="Showing only what it has seen. Click to see the whole land.">◐</button>
+        <button id="follow" class="btn small" title="Follow the creature">◎</button>
+        <button id="zout" class="btn small" title="Zoom out">−</button>
+        <button id="zin" class="btn small" title="Zoom in">+</button>
+      </div>
+      <div id="toasts" class="toasts"></div>
+    </section>
+
+    <aside class="panel">
+      <nav class="tabs">
+        <button class="tab on" data-tab="mind">MIND</button>
+        <button class="tab" data-tab="brain">BRAIN</button>
+        <button class="tab" data-tab="diary">DIARY</button>
+        <button class="tab" data-tab="feed">LOG</button>
+        <button class="tab" data-tab="history">HISTORY</button>
+        <button class="tab" data-tab="gifts">GIFTS</button>
+      </nav>
+      <div id="pane-mind" class="pane on">
+        <div class="heart"><canvas id="ecg"></canvas><span id="bpm" class="bpm">♥ -- BPM</span></div>
+        <div id="mind"></div>
+      </div>
+      <div id="pane-brain" class="pane">
+        <p class="muted small">Every square is a memory. The ones that light up were pulled into its latest thought (center). Hover to read them.</p>
+        <div class="neuro-wrap"><canvas id="neurons"></canvas><div id="neuron-tip" class="ntip" hidden></div></div>
+        <div class="legend">
+          <span><i class="k-obs"></i>saw</span><span><i class="k-act"></i>did</span>
+          <span><i class="k-th"></i>thought</span><span><i class="k-ref"></i>belief</span>
+          <span><i class="k-dis"></i>discovery</span><span><i class="k-kno"></i>learned</span>
+          <span><i class="k-soc"></i>social</span>
+        </div>
+        <h4>THOUGHT HISTORY</h4>
+        <div id="trace-list" class="trace-list"></div>
+        <div id="trace"></div>
+      </div>
+      <div id="pane-diary" class="pane"><div id="diary"></div></div>
+      <div id="pane-feed" class="pane">
+        <div class="filters">
+          <button class="filter on" data-filter="all">ALL</button>
+          <button class="filter" data-filter="minds">THOUGHTS</button>
+          <button class="filter" data-filter="big">MOMENTS</button>
+        </div>
+        <div id="feed"></div>
+      </div>
+      <div id="pane-history" class="pane"><div id="history"></div></div>
+      <div id="pane-gifts" class="pane">
+        <p class="muted">Let something fall from its sky. It will not know where it came from.</p>
+        <div id="gifts"></div>
+      </div>
+    </aside>
+  </main>
+  <noscript>This page needs JavaScript to show the world.</noscript>
+</body>
+</html>
